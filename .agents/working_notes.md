@@ -30,6 +30,17 @@ live approval. Existing mod identities and version headers stay unchanged.
 - Power Circle packaging/publishing: user's separate workstream. Lenovo remains
   read-only Fn+Q reporting; desktop adapters may also launch GPU tasks.
 
+- NEW TOOL CONCEPT (Oct 16, user idea, not started): working name
+  windhawk-mod-visualiser-and-order-organizer. One in-mod tool that helps
+  developers and users SEE how their installed mods exist and interact (or
+  conflict), and ultimately lets them control load order (or similar) so
+  conflicts resolve. Motivating local observation: after a restart, OmniButton
+  Customizer, Tray Utility Customizer and "Taskbar Labels for Windows 11" must
+  each be toggled off then on before they obey their specific settings. All
+  three come up CLOSE but miss some detail until reloaded - suggests a
+  load-order/timing race over shared taskbar XAML. NOT being resolved now;
+  capture symptoms (which detail is missing, per mod) when it next happens.
+
 Parked: privacy filler, chevron sharing, always-show utilities, Omni animation,
 and cross-mod placement coordination. Tree Dump remains paused by the user.
 Grid lines remain an unscheduled concept. Discussion concepts remain independent.
