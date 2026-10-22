@@ -2936,3 +2936,16 @@ Tail has no repository screenshot; its entry notes the gap. Removed the two
 experimental Windows 10 VD images from the opening, preserving originals.
 Separated experiments/tools from releases. Local links and whitespace checked.
 Documentation-only local commit; no push.
+
+## 2026-10-22 - GitHub Support ticket 4830854: purge not effective
+
+Support replied that they ran cache clearance and garbage collection for the
+old commit `e12209f` and that it should now 404. Rechecked at 14:20 UTC: the
+commit page, the commits API (lists its files), the `_research/tree-dumps`
+tree view and the raw file URL all still returned HTTP 200 with real content;
+the user confirmed in a browser. Support's reference check said only that the
+SHA is not referenced elsewhere; the objects are still served. The user replied
+on the ticket asking them to re-run the removal and confirm the objects are
+unreachable. Local main is clean and matches origin/main. Only GitHub can drop
+the object; deleting/recreating the repo is a last resort, not planned.
+Do not copy any dump contents into notes or the work log.
