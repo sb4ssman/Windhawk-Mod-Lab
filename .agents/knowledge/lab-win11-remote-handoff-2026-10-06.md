@@ -52,7 +52,5 @@ Both live-tested by the user (installed sources == lab, verified by diff).
   user's live test; their round-6 replies are drafted in
   `_research/ai-reviews-2026-09-21/replies/` (OmniButton's needed rewriting
   for 2.1 — check the others the same way before posting).
-- `_research/tree-dumps/` is deliberately uncommitted: the Oct 4 dumps
-  contain the user's window titles (Gmail, CalFresh, LinkedIn...). Redact or
-  gitignore before ever committing.
+- `_research/tree-dumps/` is gitignored and must never be committed.
 

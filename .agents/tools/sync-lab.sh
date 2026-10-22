@@ -5,12 +5,9 @@
 #
 # It never discards work. It fast-forwards when it can, and STOPS and tells you
 # why when it cannot. The one case it fixes by itself is a clone that still has
-# the three commits the Oct 7 2026 history scrub removed (see the list below).
-#
-# Background: the merge commit e12209f added raw tree dumps containing personal
-# window titles to the public repo. History was rewritten and force-pushed
-# (origin/main became bac61b3). Commits before e12209f kept their SHAs, so most
-# clones only need a plain fast-forward.
+# the three commits the Oct 7 2026 history rewrite removed (see the list below).
+# Commits before them kept their SHAs, so most clones only need a plain
+# fast-forward.
 
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -56,7 +53,7 @@ if git merge-base --is-ancestor origin/main HEAD; then
     exit 0
 fi
 
-# Diverged. Is every local-only commit one of the scrubbed ones?
+# Diverged. Is every local-only commit one of the rewritten ones?
 local_only=$(git rev-list origin/main..HEAD)
 foreign=""
 for sha in $local_only; do
@@ -76,8 +73,8 @@ if [ -n "$foreign" ]; then
     exit 1
 fi
 
-say "This clone holds only the old (scrubbed) commits: $OLD_COMMITS."
-say "Nothing of yours is lost - origin/main has the same work minus the dumps."
+say "This clone holds only the old (rewritten) commits: $OLD_COMMITS."
+say "Nothing of yours is lost - origin/main has the same work."
 git reset --hard origin/main && say "OK: reset to origin/main ($(git rev-parse --short HEAD))."
 say "Optional tidy-up, to drop the old commits from this disk:"
 say "  git reflog expire --expire=now --all && git gc --prune=now"

@@ -62,8 +62,7 @@ start of a new chat means cross-checking all of these, not just reading one:
 - **NEVER COMMIT PERSONAL DATA.** Raw tree dumps (`_research/tree-dumps/`,
   gitignored), Windhawk logs and screenshots can contain window titles, the
   user's e-mail address and file paths. Before any blanket `git add`, read
-  `git status`: a merge once swept 8 raw dumps into the PUBLIC lab repo and
-  needed a history rewrite (Oct 7 2026). Add specific paths instead.
+  `git status`. Add specific paths instead.
 - READ EACH MOD CAREFULLY — understand what it does, its context, and its
   interface — BEFORE working on it.
 - We are NOT working on interop/placement mechanics right now.

@@ -30,7 +30,7 @@ Validation status:
 - `git diff --check -- mods/taskbar-clock-customization.wh.cpp` passed in the
   fork.
 - No repo validation script exists in `m417z-windhawk-mods`.
-- Git may still warn about `C:\Users\tmill/.config/git/ignore` permission; this
+- Git may still warn about `%USERPROFILE%/.config/git/ignore` permission; this
   is unrelated to the mod patch.
 
 PR direction:

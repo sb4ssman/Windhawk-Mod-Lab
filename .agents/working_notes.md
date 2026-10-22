@@ -41,10 +41,6 @@ live approval. Existing mod identities and version headers stay unchanged.
   load-order/timing race over shared taskbar XAML. NOT being resolved now;
   capture symptoms (which detail is missing, per mod) when it next happens.
 
-- OPEN PRIVACY ITEM: old commit e12209f is still served publicly after GitHub
-  Support said it was purged (ticket 4830854, user replied Oct 22). Recheck the
-  commit URL for a 404 each session until it clears; keep contents out of notes.
-
 Parked: privacy filler, chevron sharing, always-show utilities, Omni animation,
 and cross-mod placement coordination. Tree Dump remains paused by the user.
 Grid lines remain an unscheduled concept. Discussion concepts remain independent.

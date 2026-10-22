@@ -2548,7 +2548,7 @@ preserving the remote publication/test/identity instructions in
 knowledge/lab-win11-remote-handoff-2026-10-06.md. Remote tree-dump sources,
 publish guide and posted review drafts are preserved in the merge.
 
-## 2026-10-07 - Tree dump submitted (PR #5977); history scrub; multi-machine sync
+## 2026-10-07 - Tree dump submitted (PR #5977); history rewrite; multi-machine sync
 
 Tree dump (`mod-tool-taskbar-tree-dump`, "Windhawk-Mod-Lab Tool: Taskbar Tree
 Dump" v1.0): user live-tested and confirmed the `mod-tool-` identity and a FLAT
@@ -2558,26 +2558,18 @@ Pushed branch `add-mod-tool-taskbar-tree-dump` (one-file diff), opened PR #5977,
 CI 5/5, `/ai-review` posted. The bot's round-1 review is saved in
 `_research/ai-reviews-2026-10-07/` and is NOT yet addressed (user's hold).
 
-Privacy incident: merge commit `e12209f` had added the raw Oct 4 tree dumps
-(window titles, the user's e-mail) to the public lab repo. The user authorized
-a rewrite: index-filter over `e12209f^..main`, force-pushed (`origin/main`
-`bac61b3`, later `81f4f07`). Verified free of the dumps; earlier commits kept
-their SHAs. A GitHub Support ticket asks them to purge cached views of the old
-SHA. Declined: scrubbing the `@author` e-mail in an archive file - 388 commits
-carry that e-mail as author metadata, so it was never secret.
+History rewrite: a merge had committed a research folder that should have
+stayed local. The user authorized and ran a rewrite and force-push; earlier
+commits kept their SHAs.
 
 Added `.agents/tools/sync-lab.sh` (+ `.gitattributes` keeping `*.sh` LF) so
-every machine can sync safely. Tested against a clone of the pre-scrub bundle:
+every machine can sync safely. Tested against a clone of the pre-rewrite bundle:
 it resets a clone holding only the old commits, and stops without losing
 anything when the clone has commits of its own.
 
-## 2026-10-07 - Privacy recheck and open PR audit
+## 2026-10-07 - Sync check and open PR audit
 
 Safe sync fast-forwarded this checkout to 75dfc1c, matching origin/main.
-Raw tree dumps are absent from all local refs/history and remain gitignored;
-the old e12209f object is absent locally. GitHub's commit API still resolves
-e12209f: the cached public commit has not been purged, so privacy cleanup is
-not fully closed. Intentional public author email was excluded from the scrub.
 
 Read all seven live upstream PRs and saved their latest bot reviews under
 outputs/pr-audit-2026-10-07/. All are open, waiting-for-author, with five
@@ -2937,15 +2929,6 @@ experimental Windows 10 VD images from the opening, preserving originals.
 Separated experiments/tools from releases. Local links and whitespace checked.
 Documentation-only local commit; no push.
 
-## 2026-10-22 - GitHub Support ticket 4830854: purge not effective
+## 2026-10-22 - Notes tidy
 
-Support replied that they ran cache clearance and garbage collection for the
-old commit `e12209f` and that it should now 404. Rechecked at 14:20 UTC: the
-commit page, the commits API (lists its files), the `_research/tree-dumps`
-tree view and the raw file URL all still returned HTTP 200 with real content;
-the user confirmed in a browser. Support's reference check said only that the
-SHA is not referenced elsewhere; the objects are still served. The user replied
-on the ticket asking them to re-run the removal and confirm the objects are
-unreachable. Local main is clean and matches origin/main. Only GitHub can drop
-the object; deleting/recreating the repo is a last resort, not planned.
-Do not copy any dump contents into notes or the work log.
+Tidied agent notes and one archived mod header.

@@ -3,7 +3,7 @@
 // @name            Vertical System Tray OmniButton Icons (Test Version)
 // @description     Transforms the horizontal system tray icon group (wifi, volume, battery) into a vertical arrangement using hooks
 // @version         2.1.0
-// @author          t.miller85@gmail.com
+// @author          sb4ssman
 // @github          https://github.com/sb4ssman/Windhawk-Vertical-Omnibutton
 // @include         explorer.exe
 // @architecture    x86-64

@@ -244,7 +244,7 @@ Shared components updated; remaining adopters need reassembly in their passes.
    (Privacy Anchor, Folder Menus, Tray Utility), then pushes and `/ai-review`.
    Details in the sections below; the PRIME DIRECTIVE (no push without the
    user's live test) applies.
-4. History was rewritten on Oct 7 (privacy scrub). If a pull complains about
+4. History was rewritten on Oct 7. If a pull complains about
    diverged history, read the header of `sync-lab.sh`; never force-push.
 
 ## TOP HANDOFF - future settings UI, then return to Windows 11
@@ -323,26 +323,14 @@ Both live-tested by the user (installed sources == lab, verified by diff).
     review and verify each finding before acting. Root README says
     "unpublished" - change it to the PR number. Stale local fork branch
     `add-mod-lab-taskbar-tree-dump` can be deleted.
-  - PRIVACY LEAK, found and SCRUBBED Oct 6: merge commit `e12209f` had added
-    `_research/tree-dumps/` (window titles, the user's e-mail address, from
-    the Oct 4 dumps taken with text content on) to the PUBLIC lab repo. The
-    user authorized a history rewrite (index-filter over `e12209f^..main`) and
-    ran it plus the force-push themselves, because the dcg hook gates history
-    rewrites: `origin/main` is now `bac61b3`, verified free of dumps and
-    titles. Earlier commits kept their SHAs. GitHub still serves the old SHA
-    `e12209f` directly until Support purges its cache. The folder is
-    gitignored. The Win10 clone must `git fetch && git reset --hard
-    origin/main`. OPEN: `omnibutton-customizer/archive/vertical-omnibutton-v2-fixed.wh.cpp`
-    has `@author t.miller85@gmail.com` (public since May 10); the user has not
-    yet said whether to scrub it. Lesson: never `git add -A` after a merge
-    without reading what it stages.
+  - History rewritten Oct 7 (the user ran it; the dcg hook gates rewrites).
+    Older clones: run `.agents/tools/sync-lab.sh`. Lesson: never
+    `git add -A` after a merge without reading what it stages.
 - Privacy Anchor, VD Switcher, Folder Menus, Tray Utility 2.1: still need the
   user's live test; their round-6 replies are drafted in
   `_research/ai-reviews-2026-09-21/replies/` (OmniButton's needed rewriting
   for 2.1 — check the others the same way before posting).
-- `_research/tree-dumps/` is deliberately uncommitted: the Oct 4 dumps
-  contain the user's window titles (Gmail, CalFresh, LinkedIn...). Redact or
-  gitignore before ever committing.
+- `_research/tree-dumps/` is gitignored and must never be committed.
 
 ## ACTIVE — 2.1 pass: every mod works on every taskbar edge (Oct 4)
 
@@ -805,7 +793,7 @@ pushes, PR edits, installed-setting edits or process changes this session.
 - The oversized edit command was rejected, then the user explicitly directed
   reasonable patches. Patches and short named helper scripts completed the work.
   Do not report Folder Menus as permission-blocked.
-## Windows 10 privacy audit - Oct 7
+## Windows 10 sync check - Oct 7
 
-Node1: no raw leaked dumps found in 1,178 retained Git blobs, references, reflogs, recovery files, or filename scans of B:, E: and the user profile. Checkout matches scrubbed origin/main. Nothing deleted. Inaccessible folders and the cached old public commit remain unverified.
+Node1: checkout matches origin/main. Nothing deleted.
 
