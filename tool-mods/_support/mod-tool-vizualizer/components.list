@@ -1,0 +1,4 @@
+# Windhawk-Mod-Lab Tool: Mod Vizualizer - a tool for mod authors. No shared components yet.
+#   pwsh tool-mods/_support/check-tool.ps1 mod-tool-vizualizer  (stages, assembles, preflights)
+
+prefix: mod_viz

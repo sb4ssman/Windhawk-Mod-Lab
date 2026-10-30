@@ -2932,3 +2932,25 @@ Documentation-only local commit; no push.
 ## 2026-10-22 - Notes tidy
 
 Tidied agent notes and one archived mod header.
+
+## 2026-10-29 - Windows 26300.9818 triage; Mod Vizualizer v0.1 started
+
+Session start: synced the clone, read the notes, researched the latest Windows
+update. Findings are in working_notes: upstream #6294 (Microsoft symbols not
+published for 26300.9807, four reports closed as duplicates), no confirmed fix,
+this machine on 26300.9818. The user parked the native multi-row tray squish,
+the restart-settling problem and the camera-indicator staleness; all recorded
+there with their evidence and unverified hypotheses.
+
+Investigated the "Task Manager Tail loaded three times, unloaded once" report
+from Windhawk's loaded-mods window against live processes: it is the tool-mod
+template working as designed (service declines; tray and UI processes are
+launchers; one `-tool-mod` child, guarded by a mutex, does the work). No change.
+
+Started the tool the Oct 16 idea described: `tool-mods/mod-tool-vizualizer.wh.cpp`
+with `_support/mod-tool-vizualizer/README.md`. Read-only v0.1: registry state,
+live per-process load order from module lists, a timestamped timeline of mod
+DLLs appearing and leaving, and a heuristic shared-taskbar-element scan. Lab
+compile-and-link gate passes. Not live-tested; full preflight not run (no
+Python 3.12 here). `@name` is provisional pending the user. Nothing committed,
+pushed or installed.
