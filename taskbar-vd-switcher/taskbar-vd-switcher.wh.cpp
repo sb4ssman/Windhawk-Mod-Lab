@@ -4199,6 +4199,8 @@ static Grid BuildButtonGrid(int count, int current) {
             masterBtn.Content(content);
             StyleMasterButton(masterBtn, inactiveBrush, inactiveTextBrush,
                               hoverBrush, pressedBrush, borderBrush);
+            if (inactiveTextBrush)
+                content.Foreground(inactiveTextBrush);
             masterBtn.Width(p.size.width);
             masterBtn.Height(p.size.height);
             masterBtn.HorizontalAlignment(HorizontalAlignment::Left);
@@ -4234,6 +4236,11 @@ static Grid BuildButtonGrid(int count, int current) {
         StyleDesktopButton(btn, idx == current, activeBrush, inactiveBrush,
                            activeTextBrush, inactiveTextBrush,
                            hoverBrush, pressedBrush, borderBrush);
+        // A local Foreground on the label wins over the template's hover and
+        // pressed visual states, which otherwise swap the text back to the
+        // theme colour (lab issue #1: activeTextColor lost on hover).
+        if (auto labelBrush = (idx == current) ? activeTextBrush : inactiveTextBrush)
+            content.Foreground(labelBrush);
         btn.Width(p.size.width);
         btn.Height(p.size.height);
         btn.HorizontalAlignment(HorizontalAlignment::Left);
@@ -4299,18 +4306,41 @@ static FrameworkElement FindStartButton(FrameworkElement root) {
     });
 }
 
+// Logs the top of the taskbar's visual tree (class and name per element) so a
+// failed lookup on a new Windows build says what the tree looks like now.
+static void LogTaskbarTopTree(FrameworkElement const& element, int depth,
+                              int maxDepth) {
+    if (!element || depth > maxDepth) return;
+    std::wstring indent(depth * 2, L' ');
+    Wh_Log(L"[Inject] tree: %ls%ls #%ls", indent.c_str(),
+           winrt::get_class_name(element).c_str(), element.Name().c_str());
+    int n = VisualTreeHelper::GetChildrenCount(element);
+    for (int i = 0; i < n; i++)
+        LogTaskbarTopTree(
+            VisualTreeHelper::GetChild(element, i).try_as<FrameworkElement>(),
+            depth + 1, maxDepth);
+}
+
+// RootGrid is found by NAME, tolerating extra wrapper layers, because Windows
+// builds have changed the class names and depth above it (26300.10248: the
+// old "direct child of Taskbar.TaskbarFrame" lookup stopped finding it).
 static FrameworkElement FindTaskbarRootGrid(FrameworkElement root) {
     auto taskbarFrame = FindChildRecursive(root, [](FrameworkElement fe) {
         return winrt::get_class_name(fe) == L"Taskbar.TaskbarFrame";
     });
-    if (!taskbarFrame) return nullptr;
+    if (!taskbarFrame)
+        taskbarFrame = taskbar_metrics::FindTaskbarChild(root, L"TaskbarFrame", 4);
 
-    int n = VisualTreeHelper::GetChildrenCount(taskbarFrame);
-    for (int i = 0; i < n; i++) {
-        auto child = VisualTreeHelper::GetChild(taskbarFrame, i).try_as<FrameworkElement>();
-        if (child && child.Name() == L"RootGrid")
-            return child;
+    if (taskbarFrame) {
+        if (auto rootGrid =
+                taskbar_metrics::FindTaskbarChild(taskbarFrame, L"RootGrid", 4))
+            return rootGrid;
     }
+    if (auto rootGrid = taskbar_metrics::FindTaskbarChild(root, L"RootGrid", 8))
+        return rootGrid;
+
+    Wh_Log(L"[Inject] RootGrid lookup failed; taskbar tree (top 6 levels):");
+    LogTaskbarTopTree(root, 0, 6);
     return nullptr;
 }
 

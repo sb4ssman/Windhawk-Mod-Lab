@@ -1,5 +1,22 @@
 # Working Notes - Windhawk Mod Lab
 
+## Dec 11 - Lab issues #5 / #1 / #4 (VD Switcher UNTESTED candidate)
+
+Machine is 26300.10251 (reporter of #5 was on 10248).
+- #5 (experimental positions, "Taskbar RootGrid not found"): UNTESTED candidate
+  in taskbar-vd-switcher.wh.cpp. `FindTaskbarRootGrid` now finds TaskbarFrame
+  and RootGrid by NAME with depth tolerance, and on failure logs the top six
+  levels of the tree (`[Inject] tree:` lines). If it still fails live, those
+  log lines say what Windows changed. COMPILE_OK only.
+- #1 (activeTextColor lost on hover): UNTESTED candidate. Label TextBlock now
+  gets a local Foreground (active or inactive brush), so hover/pressed visual
+  states cannot swap it. Cause not confirmed live.
+- #4 (Folder Menus SystemTrayFrameGrid, 25H2): already fixed in published 2.1
+  (FindLiveSystemTrayFrameGrid present upstream). No code work; reply to the
+  reporter only when the user approves.
+- Next: user live-tests VD Switcher on this build (both fixes), then decides
+  version bump / PR. No `@version` change made.
+
 ## Oct 29 - Windows 26300.9818 fallout (user is SITTING ON these)
 
 User decision: wait out the taskbar-size trouble (a past Windows update broke
